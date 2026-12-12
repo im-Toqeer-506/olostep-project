@@ -1,0 +1,4 @@
+import { Schema, model } from 'mongoose';
+const sourceSchema = new Schema({ url: { type: String, required: true }, title: { type: String, default: null }, description: { type: String, default: null } }, { _id: false });
+const schema = new Schema({ requestHash: { type: String, required: true, unique: true }, product: { type: String, required: true }, city: { type: String, required: true }, area: { type: String, required: true }, categories: { type: [String], required: true }, status: { type: String, enum: ['pending', 'processing', 'completed', 'partially_completed', 'failed'], default: 'pending', index: true }, attempts: { type: Number, default: 0 }, error: { type: String, default: null }, completedAt: { type: Date, default: null }, sourceDiscovery: { type: Boolean, default: false }, startedAt: { type: Date, default: null }, sources: { type: [sourceSchema], default: [] } }, { timestamps: true });
+export const SearchJobModel = model('SearchJob', schema);

@@ -1,0 +1,3 @@
+# Known limitations
+
+Discovery now returns unverified public source links via a persistent search worker, but the live end-to-end flow has not yet been verified. A business extraction pipeline, business-level idempotent persistence and completed business-result caching do not exist. Business Explorer, map, lead management UI, analytics UI and actionable profiles are not implemented. The API does not implement authentication or authorization. Do not expose it publicly. CSV export does not yet protect against spreadsheet formula injection. Scoring and duplicate detection are preliminary utilities, not a validated production workflow. No live business counts or search performance measurements are available.

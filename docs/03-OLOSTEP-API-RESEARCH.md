@@ -1,0 +1,13 @@
+# Olostep API research
+
+Research completed against the official documentation on 2026-12-12. Authentication uses `Authorization: Bearer <API key>`. The foundation client uses `POST /v1/searches` with a natural-language query and can use `POST /v1/scrapes` with `formats: ["markdown", "json"]` plus `llm_extract` for structured extraction.
+
+Search responses include an ID, optional credit consumption, and `result.links` with URL/title/description; optional inline scraping may add page content. Search storage defaults to seven days. Scrapes and searches used here are synchronous, while crawl and batch operations support async tracking.
+
+## Live discovery, 2026-12-12
+
+One search for grocery stores and supermarkets in Johar Town returned search ID `search_10tmp0w4tt` and reported 15 credits consumed. The script displayed three results: a Grocer.pk directory guide containing names and addresses; a WBM Mart article covering several Lahore areas with less specific Johar Town detail; and a Keenable card containing names, categories, addresses, some phone numbers and a website. The returned descriptions are unverified third-party claims, not validated business records. The displayed descriptions did not contain coordinates. Search snippets suggest that category and area can sometimes be extracted, but their accuracy, freshness and source provenance need independent evaluation. Individual pages and structured extraction have not yet been tested, so page-level field quality and extraction costs remain unknown. The current budget setting limits displayed links, not provider-side search results or credits.
+
+## Phase 2 experiment
+
+Three requests were attempted against the configured request budget of three. Grocery and supermarket searches returned `search_incwvcm8uj` and `search_hyyliwff6n`, each reporting 15 credits. Their first three links included the same Grocer.pk guide and separate Keenable cards with repeated business listings; the number of duplicate physical businesses has not been measured. Some descriptions contain category, address, phone and website, while online-delivery results and older directory entries may not be relevant or current. No reliable coordinates were observed. The third query returned a response containing a null title; the original validator rejected it before credit usage and results could be examined. The validator now accepts nullable titles. No scraping was attempted because the configured request budget was exhausted. Structured extraction quality, source reliability, total duplicate counts and the third query's credit usage remain unknown.

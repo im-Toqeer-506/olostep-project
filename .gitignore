@@ -1,0 +1,9 @@
+node_modules/
+.next/
+.next-dev/
+dist/
+coverage/
+.env
+.env.*
+!.env.example
+*.log
