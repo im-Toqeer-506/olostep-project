@@ -5,12 +5,14 @@
   "scripts": {
     "dev": "tsx watch src/server.ts",
     "build": "tsc -p tsconfig.json",
-    "start": "node dist/server.js",
+    "start": "node dist/src/server.js",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
     "test:connections": "tsx scripts/test-connections.ts",
-    "test:olostep": "tsx scripts/test-olostep.ts"
+    "test:olostep": "tsx scripts/test-olostep.ts",
+    "gate-test": "tsx scripts/gate-test.ts",
+    "record:fixture": "tsx scripts/build-recorded-run.ts"
   },
   "dependencies": {
     "cors": "^2.8.5",

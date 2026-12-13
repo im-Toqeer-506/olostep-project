@@ -6,7 +6,7 @@ import { logger } from './utils/logger.js';
 import { startSearchWorker } from './modules/search/search.worker.js';
 
 const app = createApp();
-const server = app.listen(env.PORT, () => logger.info('API listening', { port: env.PORT }));
+const server = app.listen(env.PORT, env.HOST, () => logger.info('API listening', { host: env.HOST, port: env.PORT }));
 const stopWorker = startSearchWorker();
 void connectMongo().catch(() => logger.warn('MongoDB unavailable; API will report not ready'));
 void connectRedis().catch(() => logger.warn('Redis unavailable; cache will be bypassed'));
